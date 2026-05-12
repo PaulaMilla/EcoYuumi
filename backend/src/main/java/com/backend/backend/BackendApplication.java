@@ -1,13 +1,13 @@
-package com.ecoyuumi.ecoyuumi;
+package com.backend.backend;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class EcoyuumiApplication {
+public class BackendApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(EcoyuumiApplication.class, args);
+		SpringApplication.run(BackendApplication.class, args);
 	}
 
 }

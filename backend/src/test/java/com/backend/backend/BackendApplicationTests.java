@@ -1,10 +1,10 @@
-package com.ecoyuumi.ecoyuumi;
+package com.backend.backend;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class EcoyuumiApplicationTests {
+class BackendApplicationTests {
 
 	@Test
 	void contextLoads() {

@@ -8,10 +8,10 @@
 		<version>4.0.6</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>com.ecoyuumi</groupId>
-	<artifactId>ecoyuumi</artifactId>
+	<groupId>com.backend</groupId>
+	<artifactId>backend</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>ecoyuumi</name>
+	<name>backend</name>
 	<description/>
 	<url/>
 	<licenses>
