@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+
+#database
+  db:
+    build: 
+      context: ./database
+      dockerfile: Dockerfile
+    container_name: mysql-db
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: ${database_pass}
+      MYSQL_DATABASE: ${database_name}
+      MYSQL_USER: ${database_user}
+
+#backend
+  backend:
+      build:
+        context: ./backend
+        dockerfile: Dockerfile
+      container_name: torneo_backend
+      ports:
+        - "8080:8080"
+      depends_on:
+        - db 
+      environment:
+        DB_URL: jdbc:mysql://db:3306/${database_name}?useSSL=false&serverTimezone=UTC
+        DB_USER: ${database_user}
+        DB_PASS: ${database_pass}
