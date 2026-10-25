@@ -8,4 +8,10 @@ export default defineConfig({
     react(),
     babel({ presets: [reactCompilerPreset()] })
   ],
+  server: {
+    host: '0.0.0.0',
+    proxy: {
+      '/api': process.env.VITE_PROXY_TARGET ?? 'http://localhost:8080',
+    },
+  },
 })

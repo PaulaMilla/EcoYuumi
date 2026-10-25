@@ -6,6 +6,7 @@ import com.backend.backend.models.DTO.TorneoDTO;
 import com.backend.backend.models.DTO.UsuarioDTO;
 import com.backend.backend.services.DatosService;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -13,6 +14,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/datos")
+@CrossOrigin(origins = {"http://localhost:5173", "http://localhost:4173", "http://localhost:3000"})
 public class DatosController {
 
     private final DatosService datosService;

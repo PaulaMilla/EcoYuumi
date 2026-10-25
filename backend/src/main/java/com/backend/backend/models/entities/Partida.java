@@ -2,17 +2,23 @@ package com.backend.backend.models.entities;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import com.backend.backend.models.enums.EstadoPartida;
 
 @Entity
 @Table(name = "partida")
 public class Partida {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_match")
     private Integer idMatch;
 
@@ -28,6 +34,17 @@ public class Partida {
     @JoinColumn(name = "id_equipo_b")
     private Equipo equipoB;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_ganador")
+    private Equipo ganador;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_siguiente_partida")
+    private Partida siguientePartida;
+
+    @Column(name = "posicion", nullable = false)
+    private Integer posicion;
+
     @Column(name = "map", length = 20)
     private String map;
 
@@ -38,7 +55,8 @@ public class Partida {
     private Integer pointsB;
 
     @Column(name = "status", length = 20)
-    private String status;
+    @Enumerated(EnumType.STRING)
+    private EstadoPartida status;
 
     @Column(name = "bracket_round", length = 20)
     private String bracketRound;
@@ -47,7 +65,8 @@ public class Partida {
     }
 
     public Partida(Torneo torneo, Equipo equipoA, Equipo equipoB, String map,
-                   Integer pointsA, Integer pointsB, String status, String bracketRound) {
+                   Integer pointsA, Integer pointsB, EstadoPartida status,
+                   String bracketRound, Integer posicion) {
         this.torneo = torneo;
         this.equipoA = equipoA;
         this.equipoB = equipoB;
@@ -56,6 +75,7 @@ public class Partida {
         this.pointsB = pointsB;
         this.status = status;
         this.bracketRound = bracketRound;
+        this.posicion = posicion;
     }
 
     public Integer getIdMatch() {
@@ -90,6 +110,13 @@ public class Partida {
         this.equipoB = equipoB;
     }
 
+    public Equipo getGanador() { return ganador; }
+    public void setGanador(Equipo ganador) { this.ganador = ganador; }
+    public Partida getSiguientePartida() { return siguientePartida; }
+    public void setSiguientePartida(Partida siguientePartida) { this.siguientePartida = siguientePartida; }
+    public Integer getPosicion() { return posicion; }
+    public void setPosicion(Integer posicion) { this.posicion = posicion; }
+
     public String getMap() {
         return map;
     }
@@ -114,11 +141,11 @@ public class Partida {
         this.pointsB = pointsB;
     }
 
-    public String getStatus() {
+    public EstadoPartida getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(EstadoPartida status) {
         this.status = status;
     }
 

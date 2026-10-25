@@ -2,19 +2,25 @@ package com.backend.backend.models.entities;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import com.backend.backend.models.enums.EstadoTorneo;
 
 @Entity
 @Table(name = "torneo")
 public class Torneo {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_torneo")
     private Integer idTorneo;
 
@@ -28,7 +34,8 @@ public class Torneo {
     private LocalDate finishDate;
 
     @Column(name = "status", length = 20)
-    private String status;
+    @Enumerated(EnumType.STRING)
+    private EstadoTorneo status;
 
     @OneToMany(mappedBy = "torneo")
     private List<Partida> partidas = new ArrayList<>();
@@ -36,7 +43,7 @@ public class Torneo {
     protected Torneo() {
     }
 
-    public Torneo(String name, LocalDate startDate, LocalDate finishDate, String status) {
+    public Torneo(String name, LocalDate startDate, LocalDate finishDate, EstadoTorneo status) {
         this.name = name;
         this.startDate = startDate;
         this.finishDate = finishDate;
@@ -75,11 +82,11 @@ public class Torneo {
         this.finishDate = finishDate;
     }
 
-    public String getStatus() {
+    public EstadoTorneo getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(EstadoTorneo status) {
         this.status = status;
     }
 

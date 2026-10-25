@@ -11,12 +11,13 @@ public class UsuarioDTO {
     private String eloPeak;
     private Integer hs;
     private String mainRol;
+    private boolean capitan;
 
     public UsuarioDTO() {
     }
 
     public UsuarioDTO(Integer idUser, Integer idEquipo, String username, String email,
-                      String eloPeak, Integer hs, String mainRol) {
+                      String eloPeak, Integer hs, String mainRol, boolean capitan) {
         this.idUser = idUser;
         this.idEquipo = idEquipo;
         this.username = username;
@@ -24,12 +25,13 @@ public class UsuarioDTO {
         this.eloPeak = eloPeak;
         this.hs = hs;
         this.mainRol = mainRol;
+        this.capitan = capitan;
     }
 
     public static UsuarioDTO fromEntity(Usuario usuario) {
         Integer idEquipo = usuario.getEquipo() == null ? null : usuario.getEquipo().getIdEquipo();
         return new UsuarioDTO(usuario.getIdUser(), idEquipo, usuario.getUsername(), usuario.getEmail(),
-                usuario.getEloPeak(), usuario.getHs(), usuario.getMainRol());
+                usuario.getEloPeak(), usuario.getHs(), usuario.getMainRol().name(), usuario.isCapitan());
     }
 
     public Integer getIdUser() { return idUser; }
@@ -46,4 +48,6 @@ public class UsuarioDTO {
     public void setHs(Integer hs) { this.hs = hs; }
     public String getMainRol() { return mainRol; }
     public void setMainRol(String mainRol) { this.mainRol = mainRol; }
+    public boolean isCapitan() { return capitan; }
+    public void setCapitan(boolean capitan) { this.capitan = capitan; }
 }

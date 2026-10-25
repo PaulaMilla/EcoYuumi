@@ -26,7 +26,7 @@ public class TorneoDTO {
 
     public static TorneoDTO fromEntity(Torneo torneo) {
         return new TorneoDTO(torneo.getIdTorneo(), torneo.getName(), torneo.getStartDate(),
-                torneo.getFinishDate(), torneo.getStatus());
+                torneo.getFinishDate(), torneo.getStatus().name());
     }
 
     public Integer getIdTorneo() { return idTorneo; }

@@ -2,17 +2,24 @@ package com.backend.backend.models.entities;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import com.backend.backend.models.enums.RolJugador;
+import com.backend.backend.models.enums.RolUsuario;
 
 @Entity
 @Table(name = "usuario")
 public class Usuario {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_user")
     private Integer idUser;
 
@@ -26,7 +33,7 @@ public class Usuario {
     @Column(name = "email", length = 50)
     private String email;
 
-    @Column(name = "password", length = 20)
+    @Column(name = "password", length = 100)
     private String password;
 
     @Column(name = "elo_peak", length = 20)
@@ -36,13 +43,21 @@ public class Usuario {
     private Integer hs;
 
     @Column(name = "main_rol", length = 20)
-    private String mainRol;
+    @Enumerated(EnumType.STRING)
+    private RolJugador mainRol;
+
+    @Column(name = "capitan", nullable = false)
+    private boolean capitan;
+
+    @Column(name = "auth_role", length = 20, nullable = false)
+    @Enumerated(EnumType.STRING)
+    private RolUsuario authRole;
 
     protected Usuario() {
     }
 
     public Usuario(Equipo equipo, String username, String email, String password,
-                   String eloPeak, Integer hs, String mainRol) {
+                   String eloPeak, Integer hs, RolJugador mainRol, boolean capitan) {
         this.equipo = equipo;
         this.username = username;
         this.email = email;
@@ -50,6 +65,8 @@ public class Usuario {
         this.eloPeak = eloPeak;
         this.hs = hs;
         this.mainRol = mainRol;
+        this.capitan = capitan;
+        this.authRole = RolUsuario.JUGADOR;
     }
 
     public Integer getIdUser() {
@@ -108,11 +125,27 @@ public class Usuario {
         this.hs = hs;
     }
 
-    public String getMainRol() {
+    public RolJugador getMainRol() {
         return mainRol;
     }
 
-    public void setMainRol(String mainRol) {
+    public void setMainRol(RolJugador mainRol) {
         this.mainRol = mainRol;
+    }
+
+    public boolean isCapitan() {
+        return capitan;
+    }
+
+    public void setCapitan(boolean capitan) {
+        this.capitan = capitan;
+    }
+
+    public RolUsuario getAuthRole() {
+        return authRole;
+    }
+
+    public void setAuthRole(RolUsuario authRole) {
+        this.authRole = authRole;
     }
 }
